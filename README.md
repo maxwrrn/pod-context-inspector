@@ -4,6 +4,8 @@ A read-only POD 2.0 widget that warns you when the selections in a Production Op
 
 **[Try the demo](https://maxwrrn.github.io/pod-selection-checker/)** (made-up data, no SAP login needed)
 
+<img src="docs/demo.gif" width="360" alt="POD Selection Checker warning about two mismatched selections, then logging each change">
+
 > **Status: experimental.** Tested with unit tests and in a browser against stand-ins for SAP's classes. It has not yet been run in a live SAP DM tenant. Try it in a test environment first.
 
 ## Why
