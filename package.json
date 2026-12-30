@@ -1,8 +1,8 @@
 {
-  "name": "pod-context-inspector",
+  "name": "pod-selection-checker",
   "version": "0.1.0",
   "private": true,
-  "description": "Read-only POD 2.0 context inspector for SAP Digital Manufacturing",
+  "description": "Read-only POD 2.0 widget for SAP Digital Manufacturing that flags mismatched selections",
   "author": "Maximilian Warren",
   "license": "MIT",
   "scripts": { "test": "node --test", "build": "sh scripts/build.sh" }

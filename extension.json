@@ -1,8 +1,8 @@
 {
   "widgets": [
     {
-      "modulePath": "custom/pod2/contextinspector/widget/ContextInspector",
-      "type": "custom.pod2.contextinspector.widget.ContextInspector"
+      "modulePath": "custom/pod2/selectionchecker/widget/SelectionChecker",
+      "type": "custom.pod2.selectionchecker.widget.SelectionChecker"
     }
   ],
   "actions": []

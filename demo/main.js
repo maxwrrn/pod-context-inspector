@@ -1,8 +1,8 @@
 sap.ui.define([
-    "custom/pod2/contextinspector/widget/ContextInspector",
+    "custom/pod2/selectionchecker/widget/SelectionChecker",
     "sap/dm/dme/pod2/context/PodContext",
     "sap/dm/dme/pod2/context/ModelPath"
-], (ContextInspector, PodContext, ModelPath) => {
+], (SelectionChecker, PodContext, ModelPath) => {
     "use strict";
     const item = (sfc, operationActivity) => ({
         sfc, operationActivity, stepId: "0010", workCenter: "WC-DEMO", material: "BIKE-BELL", order: "ORDER-7",
@@ -25,7 +25,7 @@ sap.ui.define([
         none: () => show([], [], [])
     };
     scenarios.healthy();
-    const widget = new ContextInspector({ id: "contextInspector", properties: {} });
+    const widget = new SelectionChecker({ id: "selectionChecker", properties: {} });
     widget.getView().placeAt("pod");
     widget.onInit();
     window.demo = { widget, PodContext, scenarios };

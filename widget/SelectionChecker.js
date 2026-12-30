@@ -4,7 +4,7 @@ sap.ui.define([
     "sap/dm/dme/pod2/context/ModelPath",
     "sap/dm/dme/pod2/control/CustomPanel",
     "sap/dm/dme/pod2/model/I18nResourceModel",
-    "custom/pod2/contextinspector/util/ContextSnapshot",
+    "custom/pod2/selectionchecker/util/SelectionRules",
     "sap/ui/model/json/JSONModel",
     "sap/m/VBox",
     "sap/m/OverflowToolbar",
@@ -19,17 +19,17 @@ sap.ui.define([
     "sap/m/Column",
     "sap/m/ColumnListItem"
 ], (
-    Widget, PodContext, ModelPath, CustomPanel, I18nResourceModel, ContextSnapshot, JSONModel,
+    Widget, PodContext, ModelPath, CustomPanel, I18nResourceModel, SelectionRules, JSONModel,
     VBox, OverflowToolbar, ToolbarSpacer, Title, Text, ObjectStatus, Button, MessageStrip,
     MessageToast, Table, Column, ColumnListItem
 ) => {
     "use strict";
 
-    const MODEL = "inspector";
+    const MODEL = "checker";
     const MAX_LOG_ENTRIES = 50;
 
     // Module-scoped because the UI5 loader can reject private class fields.
-    const i18nModel = new I18nResourceModel({ bundleName: "custom.pod2.contextinspector.i18n.i18n" });
+    const i18nModel = new I18nResourceModel({ bundleName: "custom.pod2.selectionchecker.i18n.i18n" });
 
     // What to watch, how to name it in the log, and which property identifies an entry.
     const WATCHED = [
@@ -39,12 +39,12 @@ sap.ui.define([
         { path: ModelPath.FilterWorkCenters, label: "log.workCenters", idKey: "workCenter" }
     ];
 
-    /** Read-only widget that shows what the POD currently has selected. */
-    class ContextInspector extends Widget {
+    /** Read-only widget that warns about mismatched selections in a POD. */
+    class SelectionChecker extends Widget {
 
-        static getDisplayName() { return "POD Context Inspector"; }
-        static getDescription() { return "Shows the live POD context and flags common selection problems"; }
-        static getIcon() { return "sap-icon://inspection"; }
+        static getDisplayName() { return "POD Selection Checker"; }
+        static getDescription() { return "Warns when the SFC, operation or resource selected in a POD do not match"; }
+        static getIcon() { return "sap-icon://validate"; }
         static getCategory() { return "Custom"; }
         static getI18nModel() { return i18nModel; }
         static getDefaultConfig() { return { properties: {} }; }
@@ -166,7 +166,7 @@ sap.ui.define([
                 .map((entry) => ({
                     time,
                     label: this.getI18nText(entry.label),
-                    value: ContextSnapshot.describe(values.get(entry.path), entry.idKey) || this.getI18nText("value.empty")
+                    value: SelectionRules.describe(values.get(entry.path), entry.idKey) || this.getI18nText("value.empty")
                 }));
             this._model.setProperty("/log", [...entries, ...this._model.getProperty("/log")].slice(0, MAX_LOG_ENTRIES));
             this._refresh();
@@ -174,10 +174,10 @@ sap.ui.define([
 
         _refresh() {
             const context = this._readContext();
-            this._model.setProperty("/rows", ContextSnapshot.buildRows(context).map((row) => this._toViewRow(row)));
-            this._model.setProperty("/customFields", ContextSnapshot.buildCustomFields(context));
+            this._model.setProperty("/rows", SelectionRules.buildRows(context).map((row) => this._toViewRow(row)));
+            this._model.setProperty("/customFields", SelectionRules.buildCustomFields(context));
             this._model.setProperty("/warnings",
-                ContextSnapshot.findWarnings(context).map((key) => ({ text: this.getI18nText(key) })));
+                SelectionRules.findWarnings(context).map((key) => ({ text: this.getI18nText(key) })));
         }
 
         _toViewRow(row) {
@@ -202,7 +202,7 @@ sap.ui.define([
         }
 
         async _copyReport() {
-            const report = ContextSnapshot.toReport(this._readContext(), new Date().toISOString());
+            const report = SelectionRules.toReport(this._readContext(), new Date().toISOString());
             try {
                 await navigator.clipboard.writeText(report);
                 MessageToast.show(this.getI18nText("message.copied"));
@@ -212,5 +212,5 @@ sap.ui.define([
         }
     }
 
-    return ContextInspector;
+    return SelectionChecker;
 });

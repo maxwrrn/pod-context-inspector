@@ -5,7 +5,7 @@ const path = require("node:path");
 
 let snapshot;
 global.sap = { ui: { define: (_dependencies, factory) => { snapshot = factory(); } } };
-require("../util/ContextSnapshot.js");
+require("../util/SelectionRules.js");
 
 const item = { sfc: "S1", operationActivity: "OP10", stepId: "10", customFields: { B: 2, A: null } };
 const operation = { sfc: "S1", operationActivity: "OP20", stepId: "20", resource: null };
@@ -49,7 +49,7 @@ test("every language has the same keys", () => {
     fs.readdirSync(folder).forEach((file) => assert.deepEqual(keys(file), keys("i18n.properties"), file));
 });
 test("widget sources contain no hash characters, which can break the UI5 loader", () => {
-    ["widget/ContextInspector.js", "util/ContextSnapshot.js"].forEach((file) => {
+    ["widget/SelectionChecker.js", "util/SelectionRules.js"].forEach((file) => {
         assert.ok(!fs.readFileSync(path.join(__dirname, "..", file), "utf8").includes("#"), file);
     });
 });

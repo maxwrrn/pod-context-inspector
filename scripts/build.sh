@@ -3,5 +3,5 @@
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p dist
-rm -f dist/pod-context-inspector.zip
-zip -r dist/pod-context-inspector.zip extension.json widget util i18n
+rm -f dist/pod-selection-checker.zip
+zip -r dist/pod-selection-checker.zip extension.json widget util i18n
