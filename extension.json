@@ -1,0 +1,9 @@
+{
+  "widgets": [
+    {
+      "modulePath": "custom/pod2/contextinspector/widget/ContextInspector",
+      "type": "custom.pod2.contextinspector.widget.ContextInspector"
+    }
+  ],
+  "actions": []
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POD Context Inspector for SAP Digital Manufacturing | Maximilian Warren</title>
+<meta name="description" content="A read-only POD 2.0 widget for SAP Digital Manufacturing that shows the live POD context and flags selection problems. By Maximilian Warren.">
+<link rel="canonical" href="https://maxwrrn.github.io/pod-context-inspector/">
+<script id="sap-ui-bootstrap" src="https://sdk.openui5.org/resources/sap-ui-core.js"
+  data-sap-ui-theme="sap_horizon" data-sap-ui-libs="sap.m" data-sap-ui-async="true" data-sap-ui-compat-version="edge"
+  data-sap-ui-resource-roots='{"custom.pod2.contextinspector": "./", "sap.dm.dme.pod2": "./demo/mock/"}'
+  data-sap-ui-on-init="module:custom/pod2/contextinspector/demo/main"></script>
+<style>
+  body { margin: 0; background: #f5f6f7; color: #1d2d3e; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  a { color: #0064d9; }
+  .try { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .try button { font: inherit; min-height: 44px; padding: 8px 14px; border: 1px solid #bcc3ca; border-radius: 8px; background: #fff; color: #0064d9; cursor: pointer; }
+  #pod { background: #fff; border-radius: 12px; overflow: hidden; min-height: 300px; }
+</style>
+</head>
+<body class="sapUiBody">
+<main>
+  <h1>POD Context Inspector</h1>
+  <p>A read-only POD 2.0 widget for SAP Digital Manufacturing. It shows what the POD has selected and flags common problems. Built by <a href="https://maxwrrn.github.io/">Maximilian Warren</a>. <a href="https://github.com/maxwrrn/pod-context-inspector">Code on GitHub</a>.</p>
+  <p>This demo runs on made-up data with stand-ins for SAP's classes. It isn't connected to SAP. Pick a situation:</p>
+  <div class="try">
+    <button type="button" data-scenario="healthy">All good</button>
+    <button type="button" data-scenario="stale">Operations disagree</button>
+    <button type="button" data-scenario="mismatch">Wrong SFC</button>
+    <button type="button" data-scenario="multiple">Two SFCs</button>
+    <button type="button" data-scenario="none">Nothing selected</button>
+  </div>
+  <div id="pod"></div>
+</main>
+</body>
+</html>
